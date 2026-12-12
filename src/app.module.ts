@@ -15,6 +15,7 @@ import { GalleryModule } from './modules/gallery/gallery.module.js';
 import { BookingModule } from './modules/bookings/booking.module.js';
 import { ServicesModule } from './modules/services/services.module.js';
 import { CleanupModule } from './common/cleanup/cleanup.module.js';
+import { HealthController } from './health/health.controller.js';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { CleanupModule } from './common/cleanup/cleanup.module.js';
     ServicesModule,
     CleanupModule,
   ],
+  controllers: [HealthController],
   providers: [PrismaService],
 })
 export class AppModule implements OnModuleInit, NestModule {

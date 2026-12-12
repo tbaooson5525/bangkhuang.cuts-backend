@@ -43,7 +43,22 @@ export class BookingService {
     return this.createAppointment(dto, false);
   }
 
+  // Lịch CONFIRMED đã qua giờ hẹn thì chuyển thành DONE (cùng logic với cron
+  // autoMarkDone). Gọi khi admin tải danh sách để dữ liệu luôn đúng, kể cả
+  // khi host free bị ngủ và cron chưa kịp chạy.
+  private async markPastConfirmedAsDone() {
+    await this.prisma.appointment.updateMany({
+      where: {
+        status: 'CONFIRMED',
+        isDeleted: false,
+        appointmentStart: { lt: new Date() },
+      },
+      data: { status: 'DONE' },
+    });
+  }
+
   async getAll(status?: string) {
+    await this.markPastConfirmedAsDone();
     return this.prisma.appointment.findMany({
       where: {
         isDeleted: false,
